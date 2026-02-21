@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Happy Valentine's, Elly!</title>
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+
+  <canvas id="pixelCanvas"></canvas>
+
+  <!-- ══════════ SCREEN 1 — LANDING ══════════ -->
+  <div id="screen-landing" class="screen active">
+    <div class="card land-card">
+      <div class="pixel-heart-wrap pulse-heart">
+        <svg class="pixel-heart" viewBox="0 0 13 11" xmlns="http://www.w3.org/2000/svg" shape-rendering="crispEdges">
+          <rect x="1" y="0" width="3" height="1" />
+          <rect x="9" y="0" width="3" height="1" />
+          <rect x="0" y="1" width="5" height="1" />
+          <rect x="8" y="1" width="5" height="1" />
+          <rect x="0" y="2" width="13" height="1" />
+          <rect x="0" y="3" width="13" height="1" />
+          <rect x="0" y="4" width="13" height="1" />
+          <rect x="1" y="5" width="11" height="1" />
+          <rect x="2" y="6" width="9" height="1" />
+          <rect x="3" y="7" width="7" height="1" />
+          <rect x="4" y="8" width="5" height="1" />
+          <rect x="5" y="9" width="3" height="1" />
+          <rect x="6" y="10" width="1" height="1" />
+        </svg>
+      </div>
+      <h1 class="land-title">Hi, my<br>dearest,<br><span class="name-hl">Elly!</span></h1>
+      <p class="land-sub">— with love this valentine's —</p>
+      <div class="dot-row">
+        <span class="dot"></span><span class="dot"></span><span class="dot"></span>
+        <span class="dot"></span><span class="dot"></span>
+      </div>
+      <button class="pix-btn" onclick="goToGame()">let's get started</button>
+      <p class="press-hint blink-anim">[ press to continue ]</p>
+    </div>
+  </div>
+
+  <!-- ══════════ SCREEN 2 — GAME ══════════ -->
+  <div id="screen-game" class="screen">
+    <div class="card game-card">
+      <div class="game-top-heart">
+        <svg class="pixel-heart sm-heart" viewBox="0 0 13 11" xmlns="http://www.w3.org/2000/svg"
+          shape-rendering="crispEdges">
+          <rect x="1" y="0" width="3" height="1" />
+          <rect x="9" y="0" width="3" height="1" />
+          <rect x="0" y="1" width="5" height="1" />
+          <rect x="8" y="1" width="5" height="1" />
+          <rect x="0" y="2" width="13" height="1" />
+          <rect x="0" y="3" width="13" height="1" />
+          <rect x="0" y="4" width="13" height="1" />
+          <rect x="1" y="5" width="11" height="1" />
+          <rect x="2" y="6" width="9" height="1" />
+          <rect x="3" y="7" width="7" height="1" />
+          <rect x="4" y="8" width="5" height="1" />
+          <rect x="5" y="9" width="3" height="1" />
+          <rect x="6" y="10" width="1" height="1" />
+        </svg>
+      </div>
+      <p class="game-label">valentine's battle</p>
+      <p class="game-hint">[ click a square to play ]</p>
+      <div class="game-status" id="gameStatus">your turn!</div>
+      <div class="board-wrap">
+        <div class="ily-letters" aria-hidden="true">
+          <span>I</span><span>L</span><span>Y</span>
+        </div>
+        <div class="board" id="board">
+          <div class="cell" data-i="0" onclick="playerMove(0)"></div>
+          <div class="cell" data-i="1" onclick="playerMove(1)"></div>
+          <div class="cell" data-i="2" onclick="playerMove(2)"></div>
+          <div class="cell" data-i="3" onclick="playerMove(3)"></div>
+          <div class="cell" data-i="4" onclick="playerMove(4)"></div>
+          <div class="cell" data-i="5" onclick="playerMove(5)"></div>
+          <div class="cell" data-i="6" onclick="playerMove(6)"></div>
+          <div class="cell" data-i="7" onclick="playerMove(7)"></div>
+          <div class="cell" data-i="8" onclick="playerMove(8)"></div>
+        </div>
+      </div>
+      <div class="legend">
+        <span class="leg-item">you = <span class="leg-heart">♥</span></span>
+        <span class="leg-dot">·</span>
+        <span class="leg-item">sam = <span class="leg-x">x</span></span>
+      </div>
+      <button class="pix-btn proceed-btn hidden" id="proceedBtn" onclick="goToEyes()">continue</button>
+    </div>
+  </div>
+
+  <!-- ══════════ SCREEN 3 — CLOSE EYES ══════════ -->
+  <div id="screen-eyes" class="screen">
+    <div class="card eyes-card">
+      <svg class="pixel-heart sm-heart" viewBox="0 0 13 11" xmlns="http://www.w3.org/2000/svg"
+          shape-rendering="crispEdges">
+          <rect x="1" y="0" width="3" height="1" />
+          <rect x="9" y="0" width="3" height="1" />
+          <rect x="0" y="1" width="5" height="1" />
+          <rect x="8" y="1" width="5" height="1" />
+          <rect x="0" y="2" width="13" height="1" />
+          <rect x="0" y="3" width="13" height="1" />
+          <rect x="0" y="4" width="13" height="1" />
+          <rect x="1" y="5" width="11" height="1" />
+          <rect x="2" y="6" width="9" height="1" />
+          <rect x="3" y="7" width="7" height="1" />
+          <rect x="4" y="8" width="5" height="1" />
+          <rect x="5" y="9" width="3" height="1" />
+          <rect x="6" y="10" width="1" height="1" />
+        </svg>
+      <p class="eyes-title">ready for<br>a surprise?</p>
+      <p class="eyes-sub">I have something special for you</p>
+      <button class="pix-btn" onclick="closeEyes()">close your eyes ♥</button>
+    </div>
+  </div>
+
+  <!-- ══════════ SCREEN 4 — DARK / EYES CLOSING ══════════ -->
+  <div id="screen-dark" class="screen">
+    <div class="dark-center">
+      <!-- <div class="eyelid-wrap" id="eyelidWrap">
+        <div class="eyelid top-lid"></div>
+        <div class="eye-peep">
+          <span class="eye-dot"></span><span class="eye-dot"></span>
+        </div>
+        <div class="eyelid bot-lid"></div>
+      </div> -->
+      <svg class="pixel-heart sm-heart" viewBox="0 0 13 11" xmlns="http://www.w3.org/2000/svg"
+        shape-rendering="crispEdges">
+        <rect x="1" y="0" width="3" height="1" />
+        <rect x="9" y="0" width="3" height="1" />
+        <rect x="0" y="1" width="5" height="1" />
+        <rect x="8" y="1" width="5" height="1" />
+        <rect x="0" y="2" width="13" height="1" />
+        <rect x="0" y="3" width="13" height="1" />
+        <rect x="0" y="4" width="13" height="1" />
+        <rect x="1" y="5" width="11" height="1" />
+        <rect x="2" y="6" width="9" height="1" />
+        <rect x="3" y="7" width="7" height="1" />
+        <rect x="4" y="8" width="5" height="1" />
+        <rect x="5" y="9" width="3" height="1" />
+        <rect x="6" y="10" width="1" height="1" />
+      </svg>
+      <button class="pix-btn open-btn hidden" id="openBtn" onclick="goToBouquet()">open your eyes ♥</button>
+    </div>
+  </div>
+
+  <!-- ══════════ SCREEN 5 — BOUQUET ══════════ -->
+  <div id="screen-bouquet" class="screen">
+    <div class="bouquet-page">
+      <p class="bouquet-title">everything i love<br>about you</p>
+      <p class="bouquet-hint">[ click each heart to view the message ]</p>
+      <div class="bouquet-wrap" id="bouquetWrap"></div>
+      <p class="bouquet-hint all-opened-hint hidden" id="allOpenedHint">you've opened them all ♥</p>
+      <button class="pix-btn continue-final hidden" id="continueFinalBtn" onclick="goToVinyl()">continue ♥</button>
+    </div>
+  </div>
+
+  <!-- ══════════ SCREEN 6 — VINYL PLAYER ══════════ -->
+  <div id="screen-vinyl" class="screen">
+    <div class="vinyl-page">
+      <p class="vinyl-title">a song for you ♥</p>
+      <p class="vinyl-hint">[ place the needle to play ]</p>
+
+      <div class="vinyl-stage" id="vinylStage">
+        <!-- Turntable base -->
+        <div class="turntable-base">
+          <!-- Vinyl record -->
+          <div class="vinyl-record" id="vinylRecord">
+            <div class="vinyl-groove v1"></div>
+            <div class="vinyl-groove v2"></div>
+            <div class="vinyl-groove v3"></div>
+            <div class="vinyl-label">
+              <div class="label-heart">♥</div>
+              <div class="label-text">ELLY</div>
+            </div>
+            <div class="vinyl-center-dot"></div>
+          </div>
+        </div>
+
+        <!-- Tonearm / stylus -->
+        <div class="tonearm-wrap" id="tonearmWrap">
+          <div class="tonearm-pivot"></div>
+          <div class="tonearm" id="tonearm">
+            <div class="tonearm-head">
+              <div class="stylus"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <button class="pix-btn needle-btn" id="needleBtn" onclick="toggleVinyl()">
+        place needle ♥
+      </button>
+
+      <p class="vinyl-status" id="vinylStatus"></p>
+
+      <!-- Continue to lilies button — appears after 3s of playing -->
+      <button class="pix-btn vinyl-continue-btn hidden" id="vinylContinueBtn" onclick="goToLilies()">
+        continue ♥
+      </button>
+
+      <!-- Hidden audio -->
+      <audio id="vinylAudio" loop>
+        <source src="Ito Lamang.mp3" type="audio/mpeg">
+      </audio>
+    </div>
+  </div>
+
+  <!-- ══════════ SCREEN 7 — LILY BOUQUET ══════════ -->
+  <div id="screen-lilies" class="screen">
+    <div class="lilies-page">
+      <div class="lily-banner">
+        <div class="banner-inner">
+          <span class="banner-text">flowers for you, mahal</span>
+        </div>
+        <!-- <div class="banner-tail left-tail"></div>
+        <div class="banner-tail right-tail"></div> -->
+      </div>
+      <div class="lily-wrap" id="lilyWrap"></div>
+      <p class="lily-sub">♥ with all my love ♥</p>
+      <button class="pix-btn lily-continue-btn hidden" id="lilyContinueBtn" onclick="goToEnvelope()">continue ♥</button>
+    </div>
+  </div>
+
+  <!-- ══════════ SCREEN 8 — ENVELOPE ══════════ -->
+  <div id="screen-envelope" class="screen">
+    <div class="envelope-page">
+      <p class="env-title">one last thing ♥</p>
+      <p class="env-hint">[ click the envelope ]</p>
+
+      <div class="env-stage" id="envStage" onclick="openEnvelope()">
+        <div class="env-body">
+
+          <!-- Inner pocket color (darkest, behind everything) -->
+          <div class="env-pocket"></div>
+
+          <!-- Paper — static inside, revealed when flap opens -->
+          <div class="env-paper" id="envPaper">
+            <div class="paper-line"></div>
+            <div class="paper-line short"></div>
+            <div class="paper-line"></div>
+            <div class="paper-line short"></div>
+            <div class="paper-line"></div>
+            <p class="press-me-hint hidden blink-anim" id="pressMeHint">press me ♥</p>
+          </div>
+
+          <!-- Diamond fold faces (above paper, below flap) -->
+          <div class="env-fold-left"></div>
+          <div class="env-fold-right"></div>
+          <div class="env-fold-bottom"></div>
+
+          <!-- Top flap (3D hinge, inner face has clip-path) -->
+          <div class="env-flap-wrap" id="envFlapFront">
+            <div class="env-flap-face">
+              <div class="env-flap-crease"></div>
+            </div>
+          </div>
+
+          <!-- Wax seal -->
+          <div class="env-seal" id="envSeal">♥</div>
+
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════ LETTER MODAL ══════════ -->
+  <div id="letterModal" class="letter-modal-overlay hidden">
+    <div class="letter-modal-box">
+      <div class="letter-header">
+        <svg class="letter-heart-svg" viewBox="0 0 13 11" xmlns="http://www.w3.org/2000/svg"
+          shape-rendering="crispEdges">
+          <rect x="1" y="0" width="3" height="1" />
+          <rect x="9" y="0" width="3" height="1" />
+          <rect x="0" y="1" width="5" height="1" />
+          <rect x="8" y="1" width="5" height="1" />
+          <rect x="0" y="2" width="13" height="1" />
+          <rect x="0" y="3" width="13" height="1" />
+          <rect x="0" y="4" width="13" height="1" />
+          <rect x="1" y="5" width="11" height="1" />
+          <rect x="2" y="6" width="9" height="1" />
+          <rect x="3" y="7" width="7" height="1" />
+          <rect x="4" y="8" width="5" height="1" />
+          <rect x="5" y="9" width="3" height="1" />
+          <rect x="6" y="10" width="1" height="1" />
+        </svg>
+        <p class="letter-title-label">a letter for you</p>
+      </div>
+      <div class="letter-scroll-body" id="letterScrollBody">
+        <p class="letter-salutation">To the love of my life, Elly,</p>
+        <p class="letter-body">Happy Valentine's, baby. I know this is a week late, but I also know that our celebration
+          of love is not limited to February 14.</p>
+        <p class="letter-body">Every day that I get to live is another day to love you and be loved by you—something I
+          will always be endlessly grateful for. You know, I have always thought that if serenity were a person, it
+          would be you. You make my days better just by being in them. You make me stop from crying just by calling me.
+          You make me laugh simply by being you. You made me experience the kind of gentleness that nothing else in this
+          world could give, except you.</p>
+        <p class="letter-body">We may not have known each other for that long, but you have already taught me what love
+          truly is and what it feels like. You've treated me with patience on days I am busy or get so sungit. Even with
+          the physical distance between us, you've never failed to comfort me, and shoosh my worries whenever I needed
+          it. The happiness and safety I feel around you is so calm, so stable, and so real.</p>
+        <p class="letter-body">I thank you for loving me unconditionally and for choosing to be with me. We may have
+          misunderstandings from time to time, I hope that we will never let that overshadow our love we have for each
+          other. Instead, let us perceive it as moments that make us stronger and bring us closer.</p>
+        <p class="letter-body">I promise to continuously grow with you, support you, and cherish every moment we share,
+          whether it is filled with laughter or tears. I know this is just a letter for Valentine's, but I promise to
+          treat you better than yesterday, to correct you with love, to stand by you, to make you feel wanted and that
+          you matter. I promise to listen when you need to be heard, to hold you when you need comfort, and to celebrate
+          every victory with you. Come what may, I promise to keep learning how to love you in ways that make your heart
+          and butt smile, to be patient in times of struggle, and to treat you with respect as a woman and as my
+          partner. Because loving you is not just a feeling, but joy, commitment and a privilege.</p>
+        <p class="letter-body">Thank you for being my peace, my home, and my answered prayer. I love you more than these
+          words could ever express. I can't wait for all the beautiful moments we have yet to experience together.</p>
+        <p class="letter-body">Mahal kita palagi, Elly.</p>
+        <p class="letter-closing">Forever yours,<br><span class="letter-sig">Sam</span></p>
+        <div class="letter-end-heart">
+          <svg viewBox="0 0 13 11" xmlns="http://www.w3.org/2000/svg" shape-rendering="crispEdges">
+            <rect x="1" y="0" width="3" height="1" />
+            <rect x="9" y="0" width="3" height="1" />
+            <rect x="0" y="1" width="5" height="1" />
+            <rect x="8" y="1" width="5" height="1" />
+            <rect x="0" y="2" width="13" height="1" />
+            <rect x="0" y="3" width="13" height="1" />
+            <rect x="0" y="4" width="13" height="1" />
+            <rect x="1" y="5" width="11" height="1" />
+            <rect x="2" y="6" width="9" height="1" />
+            <rect x="3" y="7" width="7" height="1" />
+            <rect x="4" y="8" width="5" height="1" />
+            <rect x="5" y="9" width="3" height="1" />
+            <rect x="6" y="10" width="1" height="1" />
+          </svg>
+        </div>
+      </div>
+      <div class="letter-footer">
+        <button class="pix-btn letter-close-btn" onclick="closeLetter()">close ♥</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════ MODAL ══════════ -->
+  <div id="modal" class="modal-overlay hidden" onclick="closeModal(event)">
+    <div class="modal-box">
+      <div class="modal-heart-svg">
+        <svg viewBox="0 0 13 11" xmlns="http://www.w3.org/2000/svg" shape-rendering="crispEdges">
+          <rect x="1" y="0" width="3" height="1" />
+          <rect x="9" y="0" width="3" height="1" />
+          <rect x="0" y="1" width="5" height="1" />
+          <rect x="8" y="1" width="5" height="1" />
+          <rect x="0" y="2" width="13" height="1" />
+          <rect x="0" y="3" width="13" height="1" />
+          <rect x="0" y="4" width="13" height="1" />
+          <rect x="1" y="5" width="11" height="1" />
+          <rect x="2" y="6" width="9" height="1" />
+          <rect x="3" y="7" width="7" height="1" />
+          <rect x="4" y="8" width="5" height="1" />
+          <rect x="5" y="9" width="3" height="1" />
+          <rect x="6" y="10" width="1" height="1" />
+        </svg>
+      </div>
+      <p class="modal-num" id="modalNum">#1</p>
+      <p class="modal-msg" id="modalMsg"></p>
+      <button class="pix-btn modal-close-btn" onclick="closeModal()">close ♥</button>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+
+</html>
